@@ -1,12 +1,14 @@
 from openai import OpenAI
 from dotenv import load_dotenv
 import os
+from openai.types.chat import ChatCompletionMessageParam
+
 
 load_dotenv()
-client = OpenAI(api_key=os.getenv("CURSES_AI_KEY"))
+client = OpenAI(api_key=os.environ["CURSES_AI_KEY"])
 
 # רשימת הודעות פשוטה, לא צריך import נוסף
-messages = [
+messages: list[ChatCompletionMessageParam] = [
     {"role": "system", "content": "אתה עוזר לימודים בתחום פייתון בלבד."}
 ]
 
